@@ -16,3 +16,8 @@
   from = "/watch"
   to = "/watch.html"
   status = 200
+
+[[redirects]]
+  from = "/mindy"
+  to = "/mindy.html"
+  status = 200

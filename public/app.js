@@ -20,7 +20,11 @@
   let liveThumb = null; // jpeg Blob grabbed from the camera while recording
 
   // ---------- helpers ----------
-  const nameEl = $("name"), notesEl = $("notes");
+  const nameEl = $("name"), notesEl = $("notes"), clueEl = $("clue");
+  clueEl.value = localStorage.getItem("m40-clue") || "";
+  const clueCount = () => ($("clue-count").textContent = clueEl.value.length);
+  clueCount();
+  clueEl.addEventListener("input", () => { localStorage.setItem("m40-clue", clueEl.value); clueCount(); });
   nameEl.value = localStorage.getItem("m40-name") || "";
   notesEl.value = localStorage.getItem("m40-notes") || "";
   nameEl.addEventListener("input", () => localStorage.setItem("m40-name", nameEl.value));
@@ -79,6 +83,11 @@
     if (!nameEl.value.trim()) {
       err($("details-error"), "Please add your name first so Mindy knows who it's from.");
       nameEl.focus();
+      return false;
+    }
+    if (!clueEl.value.trim()) {
+      err($("details-error"), "Please leave Mindy a clue. A word or short line she'd know is you.");
+      clueEl.focus();
       return false;
     }
     err($("details-error"), "");
@@ -271,7 +280,7 @@
           const r = await fetch("/api/start", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ name: nameEl.value.trim(), notes: notesEl.value, mime: take.mime, source: take.source }),
+            body: JSON.stringify({ name: nameEl.value.trim(), clue: clueEl.value.trim(), notes: notesEl.value, mime: take.mime, source: take.source }),
           });
           if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "start failed");
           return r.json();
@@ -307,6 +316,7 @@
         if (thumb) await fetch(`/api/thumb?id=${id}&token=${token}`, { method: "PUT", headers: { "content-type": "image/jpeg" }, body: thumb });
       } catch (e) { /* thumbnail is optional */ }
       localStorage.removeItem("m40-notes");
+      localStorage.removeItem("m40-clue");
       show("done");
     } catch (e) {
       err($("upload-error"), "The connection dropped. Tap Try again and it will pick up where it left off.");
@@ -317,7 +327,7 @@
   $("btn-another").addEventListener("click", () => {
     take = null; upload = null;
     $("progress-bar").style.width = "0";
-    notesEl.value = "";
+    notesEl.value = ""; clueEl.value = ""; clueCount();
     show("details");
   });
 
