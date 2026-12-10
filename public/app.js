@@ -82,7 +82,7 @@
       err($("details-error"), "This browser can't record here. Tap \"upload a video you already recorded\" below instead, or open the page in Safari or Chrome.");
       return;
     }
-    $("prompter-text").textContent = notesEl.value.trim() || "Smile! Say hi to Mindy and share what's on your heart.";
+    $("prompter-text").textContent = notesEl.value.trim() || "No talking points added. Say hello to Mindy and share what's on your mind.";
     applyFont();
     show("record");
     try {
@@ -155,7 +155,7 @@
     $("btn-record").setAttribute("aria-label", "Stop recording");
     $("rec-badge").hidden = false;
     $("timer").textContent = "0:00";
-    $("record-hint").textContent = "Recording. Tap the square when you're done.";
+    $("record-hint").textContent = "Recording. Press stop when you're done.";
     timerId = setInterval(() => {
       seconds++;
       $("timer").textContent = fmt(seconds);
@@ -176,7 +176,7 @@
     $("btn-record").setAttribute("aria-label", "Start recording");
     $("rec-badge").hidden = true;
     $("btn-back").disabled = $("btn-flip").disabled = false;
-    $("record-hint").textContent = "Tap the red button. You'll get a 3-second countdown.";
+    $("record-hint").textContent = "Press record. A 3-second countdown starts first.";
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
     const mime = (recorder && recorder.mimeType) || pickMime() || "video/mp4";
     const blob = new Blob(parts, { type: mime.split(";")[0] });
