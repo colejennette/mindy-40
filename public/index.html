@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>A birthday video for Mindy</title>
+  <meta property="og:title" content="Record a birthday video for Mindy">
+  <meta property="og:description" content="Mindy turns 40 on December 19. Record a quick video message from wherever you are.">
+  <meta property="og:image" content="https://for-mindy-40.netlify.app/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5b2a4a">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Step 1: details -->
+    <section id="step-details" class="card">
+      <p class="eyebrow">December 19</p>
+      <h1>Happy 40th, Mindy!</h1>
+      <p class="lead">Mindy has friends and family all over the country. Record a short video so she can hear from you on her birthday.</p>
+
+      <div id="inapp-warning" class="notice" hidden>
+        For the camera to work best, open this page in Safari or Chrome. Tap the <strong>⋯</strong> menu and choose <strong>Open in browser</strong>.
+      </div>
+
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" maxlength="120" placeholder="e.g. Sarah and Tom Miller">
+
+      <label for="notes">Your notes <span class="hint">(optional)</span></label>
+      <textarea id="notes" rows="6" maxlength="4000" placeholder="A few things you want to say. These stay on screen while you record.&#10;&#10;• A favorite memory&#10;• What you love about her&#10;• Your birthday wish for her"></textarea>
+
+      <ul class="tips">
+        <li>Aim for 1 to 2 minutes.</li>
+        <li>Find a quiet spot with light on your face.</li>
+        <li>You can watch it back and re-record before sending.</li>
+      </ul>
+
+      <p id="details-error" class="error" hidden></p>
+      <button id="btn-camera" class="primary">Start my camera</button>
+      <button id="btn-upload-instead" class="link">Or upload a video you already recorded</button>
+      <input id="file-input" type="file" accept="video/*" hidden>
+    </section>
+
+    <!-- Step 2: recorder -->
+    <section id="step-record" class="recorder" hidden>
+      <div class="stage">
+        <video id="preview" autoplay muted playsinline></video>
+        <div id="prompter" class="prompter">
+          <div class="prompter-tools">
+            <button id="btn-smaller" class="chip" aria-label="Smaller text">A−</button>
+            <button id="btn-bigger" class="chip" aria-label="Bigger text">A+</button>
+            <button id="btn-hide-notes" class="chip">Hide notes</button>
+          </div>
+          <div id="prompter-text" class="prompter-text"></div>
+        </div>
+        <div id="countdown" class="countdown" hidden>3</div>
+        <div id="rec-badge" class="rec-badge" hidden><span class="dot"></span><span id="timer">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button id="btn-back" class="ghost">Back</button>
+        <button id="btn-record" class="record" aria-label="Start recording"><span></span></button>
+        <button id="btn-flip" class="ghost">Flip</button>
+      </div>
+      <p class="controls-hint" id="record-hint">Tap the red button. You'll get a 3-second countdown.</p>
+    </section>
+
+    <!-- Step 3: review -->
+    <section id="step-review" class="card" hidden>
+      <h2>How does it look?</h2>
+      <video id="playback" controls playsinline></video>
+      <div class="row">
+        <button id="btn-redo" class="secondary">Record again</button>
+        <button id="btn-send" class="primary">Send my video</button>
+      </div>
+    </section>
+
+    <!-- Step 4: uploading -->
+    <section id="step-upload" class="card" hidden>
+      <h2>Sending your video…</h2>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="progress-text" class="muted">Starting…</p>
+      <p class="muted small">Please keep this page open until it finishes.</p>
+      <p id="upload-error" class="error" hidden></p>
+      <button id="btn-retry" class="primary" hidden>Try again</button>
+    </section>
+
+    <!-- Step 5: done -->
+    <section id="step-done" class="card" hidden>
+      <div class="big-heart">🎉</div>
+      <h2>Thank you!</h2>
+      <p class="lead">Your video is saved. Mindy is going to love it.</p>
+      <button id="btn-another" class="secondary">Record another</button>
+    </section>
+
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
