@@ -30,7 +30,7 @@
     .partial h2 { font-size: .9375rem; margin: 0 0 6px; }
     .prow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; font-size: .875rem; color: var(--body); }
     .del { background: none; border: 0; color: #b42318; font-weight: 500; font-size: .875rem; cursor: pointer; padding: 6px 0; }
-    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.86); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.94); display: flex; align-items: center; justify-content: center; padding: 20px; }
     .sheet { width: 100%; max-width: 760px; }
     .sheet video { width: 100%; max-height: 72vh; background: #000; border-radius: 10px; display: block; }
     .sheet .loading { aspect-ratio: 16 / 9; max-height: 72vh; border-radius: 10px; background: #000; color: #bdbdb8; display: flex; align-items: center; justify-content: center; font-size: .9375rem; }
@@ -96,7 +96,7 @@
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const fmt = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "");
     const day = (d) => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    const initials = (n) => String(n || "").split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "•";
+    const initials = (n) => { const w = String(n || "").split(/\s+/).filter((x) => /^[A-Za-z]/.test(x) && !/^(and|the|from|of|&)$/i.test(x)); return ((w[0] || "")[0] || "").toUpperCase() + (w.length > 1 ? w[w.length - 1][0].toUpperCase() : "") || "•"; };
     const fileName = (v) => `${v.name.replace(/[^\w\s.-]+/g, "").trim() || "video"} - for Mindy.${v.ext || "mp4"}`;
     const find = (id) => videos.find((x) => x.id === id);
 
