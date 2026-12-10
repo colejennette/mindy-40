@@ -17,6 +17,7 @@
   let wakeLock = null;
   let take = null; // { blob, mime, source, duration }
   let upload = null; // { id, token, next, total }
+  let liveThumb = null; // jpeg Blob grabbed from the camera while recording
 
   // ---------- helpers ----------
   const nameEl = $("name"), notesEl = $("notes");
@@ -44,6 +45,35 @@
     for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
     return "";
   };
+
+  // ---------- thumbnails ----------
+  const frameToJpeg = (video) => new Promise((resolve) => {
+    try {
+      const w = video.videoWidth, h = video.videoHeight;
+      if (!w || !h) return resolve(null);
+      const scale = Math.min(1, 640 / Math.max(w, h));
+      const c = document.createElement("canvas");
+      c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      c.toBlob((b) => resolve(b && b.size > 2000 ? b : null), "image/jpeg", 0.8);
+    } catch (e) { resolve(null); }
+  });
+
+  const thumbFromBlob = (blob) => new Promise((resolve) => {
+    const v = document.createElement("video");
+    let done = false;
+    const finish = (b) => { if (done) return; done = true; clearTimeout(t); URL.revokeObjectURL(v.src); v.removeAttribute("src"); resolve(b); };
+    const t = setTimeout(() => finish(null), 8000);
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.addEventListener("loadeddata", () => {
+      const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 2;
+      v.currentTime = Math.min(1, d / 3);
+    }, { once: true });
+    v.addEventListener("seeked", async () => finish(await frameToJpeg(v)), { once: true });
+    v.addEventListener("error", () => finish(null), { once: true });
+    v.src = URL.createObjectURL(blob);
+    v.load();
+  });
 
   const needName = () => {
     if (!nameEl.value.trim()) {
@@ -156,6 +186,8 @@
     $("rec-badge").hidden = false;
     $("timer").textContent = "0:00";
     $("record-hint").textContent = "Recording. Press stop when you're done.";
+    liveThumb = null;
+    setTimeout(async () => { if (recording) liveThumb = await frameToJpeg($("preview")); }, 1500);
     timerId = setInterval(() => {
       seconds++;
       $("timer").textContent = fmt(seconds);
@@ -270,6 +302,10 @@
         });
         if (!r.ok) throw new Error("finish failed");
       });
+      try {
+        const thumb = (take.source === "camera" && liveThumb) || (await thumbFromBlob(take.blob));
+        if (thumb) await fetch(`/api/thumb?id=${id}&token=${token}`, { method: "PUT", headers: { "content-type": "image/jpeg" }, body: thumb });
+      } catch (e) { /* thumbnail is optional */ }
       localStorage.removeItem("m40-notes");
       show("done");
     } catch (e) {

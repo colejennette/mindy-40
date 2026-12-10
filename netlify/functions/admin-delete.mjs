@@ -9,6 +9,7 @@ export default async (req) => {
   const s = store();
   const { blobs } = await s.list({ prefix: `chunk/${id}/` });
   await Promise.all(blobs.map((b) => s.delete(b.key)));
+  await s.delete(`thumb/${id}`);
   await s.delete(`meta/${id}`);
   return json({ ok: true, removed: blobs.length });
 };

@@ -10,21 +10,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    main { max-width: 880px; }
+    main { max-width: 1040px; }
     .eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
-    .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
     .top .primary { width: auto; padding: 10px 16px; font-size: .9375rem; }
-    .item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .item h3 { color: var(--ink); margin: 0 0 2px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; }
-    .meta { color: var(--muted); font-size: .8125rem; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
-    .notes { white-space: pre-wrap; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .875rem; margin: 8px 0 14px; color: var(--body); }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .actions button { padding: 8px 14px; border-radius: 8px; font-weight: 500; font-size: .875rem; }
-    .play { background: var(--ink); color: #fff; }
-    .dl { background: #fff; color: var(--ink); border: 1px solid #d6d6d2 !important; }
-    .del { background: none; color: #b42318; margin-left: auto; }
-    .item video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; margin-top: 14px; }
-    .tag { display: inline-block; background: var(--subtle); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font-size: .75rem; font-weight: 500; margin-left: 8px; vertical-align: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 20px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; } }
+    .tile { display: block; width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+    .thumb { position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--subtle); border: 1px solid var(--line); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: 600; color: #a3a39e; letter-spacing: .02em; }
+    .thumb .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff; font-size: .75rem; font-weight: 500; padding: 2px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+    .thumb .playmark { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .15s; }
+    .tile:hover .playmark, .tile:focus-visible .playmark { opacity: 1; }
+    .tile:hover .thumb { border-color: #cfcfca; }
+    .tile .nm { margin: 10px 0 0; color: var(--ink); font-weight: 600; font-size: .9375rem; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tile .dt { color: var(--muted); font-size: .8125rem; margin-top: 1px; }
+    .partial { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .partial h2 { font-size: .9375rem; margin: 0 0 6px; }
+    .prow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; font-size: .875rem; color: var(--body); }
+    .del { background: none; border: 0; color: #b42318; font-weight: 500; font-size: .875rem; cursor: pointer; padding: 6px 0; }
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.86); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .sheet { width: 100%; max-width: 760px; }
+    .sheet video { width: 100%; max-height: 72vh; background: #000; border-radius: 10px; display: block; }
+    .sheet .loading { aspect-ratio: 16 / 9; max-height: 72vh; border-radius: 10px; background: #000; color: #bdbdb8; display: flex; align-items: center; justify-content: center; font-size: .9375rem; }
+    .sheet .bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: #fff; }
+    .sheet .bar h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sheet .bar button { padding: 8px 14px; border-radius: 8px; font-weight: 500; font-size: .875rem; cursor: pointer; }
+    .sheet .dl { background: #fff; color: var(--ink); border: 0; }
+    .sheet .close { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .sheet .del { color: #ff8f86; margin-right: 4px; }
     #gate { max-width: 380px; margin: 24px auto; }
   </style>
 </head>
@@ -49,9 +64,22 @@
         <button id="btn-all" class="primary">Download all</button>
       </div>
       <p id="status" class="muted"></p>
-      <div id="list"></div>
+      <div id="list" class="grid"></div>
+      <div id="partial" class="partial" hidden></div>
     </section>
   </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="sheet">
+      <div id="stage"></div>
+      <div class="bar">
+        <h3 id="m-name"></h3>
+        <button id="m-del" class="del">Delete</button>
+        <button id="m-dl" class="dl">Download</button>
+        <button id="m-close" class="close">Close</button>
+      </div>
+    </div>
+  </div>
 
   <script>
   (() => {
@@ -59,14 +87,18 @@
     const params = new URLSearchParams(location.search);
     let key = params.get("key") || sessionStorage.getItem("m40-key") || "";
     const cache = {};
+    let videos = [];
+    let current = null;
 
     const api = (path, opts = {}) =>
       fetch(path, { ...opts, headers: { ...(opts.headers || {}), "x-admin-key": key } });
 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const mb = (b) => (b ? (b / 1048576).toFixed(1) + " MB" : "");
     const fmt = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "");
+    const day = (d) => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const initials = (n) => String(n || "").split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "•";
     const fileName = (v) => `${v.name.replace(/[^\w\s.-]+/g, "").trim() || "video"} - for Mindy.${v.ext || "mp4"}`;
+    const find = (id) => videos.find((x) => x.id === id);
 
     async function load() {
       const r = await api("/api/admin/list");
@@ -75,23 +107,86 @@
       sessionStorage.setItem("m40-key", key);
       if (params.get("key")) history.replaceState(null, "", location.pathname);
       $("gate").hidden = true; $("list-wrap").hidden = false;
-      const { videos } = await r.json();
-      const done = videos.filter((v) => v.status === "complete");
-      const partial = videos.filter((v) => v.status !== "complete");
-      $("count").textContent = `${done.length} video${done.length === 1 ? "" : "s"}` + (partial.length ? ` · ${partial.length} unfinished upload${partial.length === 1 ? "" : "s"}` : "");
-      $("btn-all").hidden = !done.length;
-      window.__videos = done;
-      $("list").innerHTML = (videos.length ? "" : '<p class="muted">No videos yet.</p>') + [...done, ...partial].map((v) => `
-        <div class="item" id="v-${v.id}">
-          <h3>${esc(v.name)}${v.status !== "complete" ? '<span class="tag">Unfinished upload</span>' : ""}</h3>
-          <div class="meta">${new Date(v.createdAt).toLocaleString()} ${v.duration ? "· " + fmt(v.duration) : ""} ${v.size ? "· " + mb(v.size) : ""} ${v.source === "upload" ? "· uploaded file" : ""}</div>
-          ${v.notes && v.notes.trim() ? `<div class="notes">${esc(v.notes)}</div>` : ""}
-          <div class="actions">
-            ${v.status === "complete" ? `<button class="play" data-id="${v.id}">Play</button><button class="dl" data-id="${v.id}">Download</button>` : ""}
-            <button class="del" data-id="${v.id}">Delete</button>
+      const data = await r.json();
+      videos = data.videos.filter((v) => v.status === "complete");
+      const partial = data.videos.filter((v) => v.status !== "complete");
+      $("count").textContent = `${videos.length} video${videos.length === 1 ? "" : "s"}`;
+      $("btn-all").hidden = !videos.length;
+      $("status").textContent = videos.length ? "" : "No videos yet.";
+      $("list").innerHTML = videos.map((v) => `
+        <button class="tile" data-id="${v.id}" id="v-${v.id}" aria-label="Play video from ${esc(v.name)}">
+          <div class="thumb">
+            <span class="initials">${esc(initials(v.name))}</span>
+            ${v.duration ? `<span class="dur">${fmt(v.duration)}</span>` : ""}
+            <span class="playmark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#141414"/></svg></span>
           </div>
-          <div class="player"></div>
-        </div>`).join("");
+          <p class="nm">${esc(v.name)}</p>
+          <div class="dt">${day(v.createdAt)}</div>
+        </button>`).join("");
+      $("partial").hidden = !partial.length;
+      $("partial").innerHTML = partial.length ? `<h2>Unfinished uploads</h2><p class="muted" style="margin:0 0 4px;font-size:.8125rem">These didn't finish sending and can't be played.</p>` +
+        partial.map((v) => `<div class="prow" id="v-${v.id}"><span>${esc(v.name)} · ${day(v.createdAt)}</span><button class="del" data-id="${v.id}">Delete</button></div>`).join("") : "";
+      loadThumbs();
+    }
+
+    async function loadThumbs() {
+      const missing = [];
+      await Promise.all(videos.map(async (v) => {
+        if (!v.hasThumb) return missing.push(v);
+        try {
+          const r = await api(`/api/admin/thumb?id=${v.id}`);
+          if (r.ok) setThumb(v.id, await r.blob()); else missing.push(v);
+        } catch (e) {}
+      }));
+      // Older videos without a thumbnail: make one here, small files first, and save it.
+      missing.sort((a, b) => (a.size || 0) - (b.size || 0));
+      for (const v of missing) {
+        if ((v.size || 0) > 80 * 1048576) continue;
+        try {
+          const jpg = await thumbFromBlob(await getBlob(v));
+          if (jpg) { setThumb(v.id, jpg); api(`/api/admin/thumb?id=${v.id}`, { method: "POST", headers: { "content-type": "image/jpeg" }, body: jpg }); }
+        } catch (e) {}
+      }
+    }
+
+    function setThumb(id, blob) {
+      const box = document.querySelector(`#v-${id} .thumb`); if (!box) return;
+      let img = box.querySelector("img");
+      if (!img) { img = document.createElement("img"); img.alt = ""; box.prepend(img); }
+      img.src = URL.createObjectURL(blob);
+      const i = box.querySelector(".initials"); if (i) i.remove();
+    }
+
+    function frameToJpeg(video) {
+      return new Promise((resolve) => {
+        try {
+          const w = video.videoWidth, h = video.videoHeight;
+          if (!w || !h) return resolve(null);
+          const sc = Math.min(1, 640 / Math.max(w, h));
+          const c = document.createElement("canvas");
+          c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+          c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+          c.toBlob((b) => resolve(b && b.size > 2000 ? b : null), "image/jpeg", 0.8);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function thumbFromBlob(blob) {
+      return new Promise((resolve) => {
+        const v = document.createElement("video");
+        let done = false;
+        const url = URL.createObjectURL(blob);
+        const finish = (b) => { if (done) return; done = true; clearTimeout(t); URL.revokeObjectURL(url); resolve(b); };
+        const t = setTimeout(() => finish(null), 10000);
+        v.muted = true; v.playsInline = true; v.preload = "auto";
+        v.addEventListener("loadeddata", () => {
+          const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 2;
+          v.currentTime = Math.min(1, d / 3);
+        }, { once: true });
+        v.addEventListener("seeked", async () => finish(await frameToJpeg(v)), { once: true });
+        v.addEventListener("error", () => finish(null), { once: true });
+        v.src = url; v.load();
+      });
     }
 
     async function getBlob(v, onProgress) {
@@ -120,41 +215,73 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }
 
-    $("list").addEventListener("click", async (e) => {
-      const btn = e.target.closest("button"); if (!btn) return;
-      const id = btn.dataset.id;
-      const v = (window.__videos || []).find((x) => x.id === id);
-      if (btn.classList.contains("del")) {
-        if (!confirm("Delete this video for good?")) return;
-        btn.disabled = true;
-        const r = await api(`/api/admin/delete?id=${id}`, { method: "POST" });
-        if (r.ok) $("v-" + id).remove(); else { btn.disabled = false; alert("Couldn't delete. Try again."); }
-        return;
-      }
-      if (!v) return;
-      const label = btn.textContent;
-      btn.disabled = true;
+    async function open(v) {
+      current = v;
+      $("m-name").textContent = v.name;
+      $("stage").innerHTML = '<div class="loading" id="m-load">Loading…</div>';
+      $("modal").hidden = false;
+      document.body.style.overflow = "hidden";
       try {
-        const blob = await getBlob(v, (p) => (btn.textContent = `Loading ${p}%`));
-        if (btn.classList.contains("play")) {
-          const box = $("v-" + id).querySelector(".player");
-          box.innerHTML = "";
-          const vid = document.createElement("video");
-          vid.controls = true; vid.playsInline = true; vid.src = URL.createObjectURL(blob);
-          box.appendChild(vid); vid.play().catch(() => {});
-        } else {
-          saveBlob(blob, fileName(v));
+        const blob = await getBlob(v, (p) => { const el = $("m-load"); if (el) el.textContent = `Loading ${p}%`; });
+        if (current !== v) return;
+        const vid = document.createElement("video");
+        vid.controls = true; vid.playsInline = true; vid.src = URL.createObjectURL(blob);
+        $("stage").innerHTML = ""; $("stage").appendChild(vid);
+        vid.play().catch(() => {});
+        if (!v.hasThumb && !document.querySelector(`#v-${v.id} img`)) {
+          thumbFromBlob(blob).then((jpg) => { if (jpg) { setThumb(v.id, jpg); api(`/api/admin/thumb?id=${v.id}`, { method: "POST", headers: { "content-type": "image/jpeg" }, body: jpg }); } });
         }
-      } catch (err) { alert("Couldn't load that video. Try again."); }
-      btn.textContent = label; btn.disabled = false;
+      } catch (e) {
+        if (current === v) $("stage").innerHTML = '<div class="loading">Couldn\'t load this video. Close and try again.</div>';
+      }
+    }
+
+    function close() {
+      const vid = $("stage").querySelector("video");
+      if (vid) { vid.pause(); URL.revokeObjectURL(vid.src); }
+      $("stage").innerHTML = ""; $("modal").hidden = true; current = null;
+      document.body.style.overflow = "";
+    }
+
+    async function del(id, btn) {
+      if (!confirm("Delete this video for good?")) return false;
+      if (btn) btn.disabled = true;
+      const r = await api(`/api/admin/delete?id=${id}`, { method: "POST" });
+      if (!r.ok) { if (btn) btn.disabled = false; alert("Couldn't delete. Try again."); return false; }
+      const el = $("v-" + id); if (el) el.remove();
+      videos = videos.filter((x) => x.id !== id);
+      $("count").textContent = `${videos.length} video${videos.length === 1 ? "" : "s"}`;
+      return true;
+    }
+
+    $("list").addEventListener("click", (e) => {
+      const t = e.target.closest(".tile"); if (!t) return;
+      const v = find(t.dataset.id); if (v) open(v);
+    });
+    $("partial").addEventListener("click", (e) => {
+      const b = e.target.closest(".del"); if (b) del(b.dataset.id, b);
+    });
+    $("m-close").addEventListener("click", close);
+    $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("modal").hidden) close(); });
+    $("m-dl").addEventListener("click", async () => {
+      if (!current) return;
+      const btn = $("m-dl"); btn.disabled = true;
+      try { saveBlob(await getBlob(current), fileName(current)); } catch (e) { alert("Couldn't download. Try again."); }
+      btn.disabled = false;
+    });
+    $("m-del").addEventListener("click", async () => {
+      if (!current) return;
+      const id = current.id;
+      if (await del(id, $("m-del"))) close();
+      $("m-del").disabled = false;
     });
 
     $("btn-all").addEventListener("click", async () => {
       const btn = $("btn-all"); btn.disabled = true;
-      const vids = window.__videos || [];
-      for (let i = 0; i < vids.length; i++) {
-        btn.textContent = `Downloading ${i + 1} of ${vids.length}…`;
-        try { saveBlob(await getBlob(vids[i]), fileName(vids[i])); } catch (e) {}
+      for (let i = 0; i < videos.length; i++) {
+        btn.textContent = `Downloading ${i + 1} of ${videos.length}…`;
+        try { saveBlob(await getBlob(videos[i]), fileName(videos[i])); } catch (e) {}
         await new Promise((r) => setTimeout(r, 700));
       }
       btn.textContent = "Download all"; btn.disabled = false;
