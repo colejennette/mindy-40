@@ -24,7 +24,11 @@
   clueEl.value = localStorage.getItem("m40-clue") || "";
   const clueCount = () => ($("clue-count").textContent = clueEl.value.length);
   clueCount();
-  clueEl.addEventListener("input", () => { localStorage.setItem("m40-clue", clueEl.value); clueCount(); });
+  clueEl.addEventListener("input", () => {
+    if (/\n/.test(clueEl.value)) clueEl.value = clueEl.value.replace(/\s*\n\s*/g, " ");
+    localStorage.setItem("m40-clue", clueEl.value); clueCount();
+  });
+  clueEl.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
   nameEl.value = localStorage.getItem("m40-name") || "";
   notesEl.value = localStorage.getItem("m40-notes") || "";
   nameEl.addEventListener("input", () => localStorage.setItem("m40-name", nameEl.value));
