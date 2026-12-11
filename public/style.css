@@ -121,3 +121,15 @@ textarea.clue-input { min-height: 0; resize: none; }
   .prompter.collapsed { bottom: auto; width: auto; border: none; background: none; }
   .stage:has(.prompter.collapsed) #preview, .stage:has(.prompter.collapsed) .countdown { right: 0; }
 }
+
+/* "Not sure what to say?" helper */
+.help { margin-top: 10px; font-size: .875rem; }
+.help summary { display: inline-block; cursor: pointer; color: var(--accent); font-weight: 500; list-style: none; padding: 4px 0; -webkit-tap-highlight-color: transparent; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: " +"; }
+.help[open] summary::after { content: " \2212"; }
+.help-body { margin-top: 8px; padding: 14px 16px; background: var(--subtle); border: 1px solid var(--line); border-radius: var(--radius); color: var(--body); line-height: 1.5; }
+.help-body p { margin: 0 0 10px; }
+.help-title { color: var(--ink); font-weight: 600; font-size: .9375rem; }
+.help-sub { color: var(--ink); font-weight: 500; margin-bottom: 4px !important; }
+.help-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
