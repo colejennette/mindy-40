@@ -49,6 +49,7 @@
     .empty i { display: block; margin-top: 8px; font-size: .75rem; color: #9a8a78; overflow-wrap: anywhere; }
 
     /* The cover: two doors that open once per visit */
+    .boxwrap.closed .tray { max-height: min(70vh, 620px); overflow: hidden; }
     .cover { position: absolute; inset: -8px; z-index: 5; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; }
     .door { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(160deg, #c4523b, #9a3725); box-shadow: 0 30px 60px -24px rgba(80,20,10,.55); }
     .door.l { left: 0; border-radius: 18px 0 0 18px; transform-origin: 0 50%; }
@@ -68,7 +69,7 @@
 
     /* The opening */
     .fx { position: fixed; inset: 0; z-index: 60; }
-    .fx .back { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(60,32,20,.92), rgba(16,9,6,.97)); opacity: 0; }
+    .fx .back { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #3a2117, #120a06 75%); opacity: 0; }
     .fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .fly { position: fixed; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
     .fly .wob { position: absolute; inset: 0; }
@@ -115,7 +116,7 @@
         <h1>Mindy, these are for you.</h1>
         <p>Each one hides a message from someone who loves you. Read the clue, guess who, then tap to open it.</p>
       </div>
-      <div class="boxwrap">
+      <div id="wrap" class="boxwrap closed">
         <div id="tray" class="tray"></div>
         <button id="lid" class="cover" aria-label="Open">
           <span class="door l"></span><span class="door r"></span>
@@ -134,7 +135,7 @@
     <div id="player" class="player">
       <div class="hd"><div class="from">From</div><div class="nm"></div></div>
       <div id="vbox" style="position:relative"></div>
-      <div class="row"><span class="cl"></span><button class="close" id="btn-close">Back to the box</button></div>
+      <div class="row"><span class="cl"></span><button class="close" id="btn-close">Back</button></div>
     </div>
     <div id="skip" class="skip">Tap to skip</div>
   </div>
@@ -172,24 +173,27 @@
       $("gate").hidden = true; $("page").hidden = false;
       const real = (await r.json()).videos.filter((v) => v.status === "complete");
       real.sort((a, b) => hash(a.id) - hash(b.id));
-      pieces = real.map((v, i) => ({ ...v, src: v.id, clue: (v.clue && v.clue.trim()) || DEMO_CLUES[i % DEMO_CLUES.length] }));
+      const used = new Set(real.map((v) => (v.clue || "").trim()).filter(Boolean));
+      const spare = DEMO_CLUES.filter((c) => !used.has(c));
+      let sc = 0;
+      pieces = real.map((v) => ({ ...v, src: v.id, clue: (v.clue && v.clue.trim()) || spare[sc++ % spare.length] }));
       let k = 0;
       while (real.length && pieces.length < BOX_SIZE) {
         const base = real[k % real.length];
-        pieces.push({ ...base, id: base.id + "-demo" + k, src: base.id, name: DEMO_NAMES[(k + 3) % DEMO_NAMES.length], clue: DEMO_CLUES[(k + real.length) % DEMO_CLUES.length] });
+        pieces.push({ ...base, id: base.id + "-demo" + k, src: base.id, name: DEMO_NAMES[(k + 3) % DEMO_NAMES.length], clue: spare[sc++ % spare.length] });
         k++;
       }
       render();
       $("lid-count").textContent = `${pieces.length} little gifts inside`;
-      if (sessionStorage.getItem("m40-lid") || !pieces.length) { $("lid").remove(); cascade(); }
+      if (sessionStorage.getItem("m40-lid") || !pieces.length) { $("lid").remove(); $("wrap").classList.remove("closed"); cascade(); }
       // Warm up the first couple of videos so the first openings feel instant.
       setTimeout(() => real.slice(0, 2).forEach((v) => getBlob(v.id).catch(() => {})), 1200);
     }
 
     // ----- Cards -----
     const COLORS = [
-      { bg: "#b4432f", ink: "#fbf1e4" }, { bg: "#2f5246", ink: "#f3ead8" }, { bg: "#24324a", ink: "#f1e8d6" },
-      { bg: "#d9a441", ink: "#2b1911" }, { bg: "#5a2e44", ink: "#f6e9dc" }, { bg: "#fbf6ee", ink: "#2b1911", light: true },
+      { bg: "#b4432f", ink: "#fbf1e4" }, { bg: "#2f5246", ink: "#f3ead8" }, { bg: "#fbf6ee", ink: "#2b1911", light: true },
+      { bg: "#d9a441", ink: "#2b1911" }, { bg: "#24324a", ink: "#f1e8d6" }, { bg: "#5a2e44", ink: "#f6e9dc" },
     ];
     const PAL = [
       { glow: "rgba(242,205,120,.55)", cols: ["#f6d785", "#e7b54b", "#fff4cf", "#ffffff"], shape: "star" },
@@ -206,7 +210,7 @@
 
     function style(p, i) {
       const h = hash(p.id);
-      const col = COLORS[(i * 5 + (h % 3)) % COLORS.length];
+      const col = COLORS[i % COLORS.length];
       return { h, col, pal: PAL[(h >>> 7) % PAL.length], tilt: ((h % 5) - 2) * .45 };
     }
 
@@ -437,9 +441,11 @@
       tone(659.25, 0, .5, .05); tone(987.77, .12, .9, .045);
       const tag = lid.querySelector(".tag"), l = lid.querySelector(".door.l"), r = lid.querySelector(".door.r");
       await run(tag, [{ transform: "translate(-50%, -50%) scale(1)" }, { transform: "translate(-50%, -50%) scale(1.06)", offset: .4 }, { transform: "translate(-50%, -50%) scale(.5)", opacity: 0 }], 380, "ease-in");
+      $("wrap").classList.remove("closed");
       run(l, [{ transform: "none" }, { transform: "rotateY(-12deg) translateX(-6px)", offset: .25 }, { transform: "rotateY(-70deg) translateX(-40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
       await run(r, [{ transform: "none" }, { transform: "rotateY(12deg) translateX(6px)", offset: .25 }, { transform: "rotateY(70deg) translateX(40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
       lid.remove(); sessionStorage.setItem("m40-lid", "1");
+      $("wrap").classList.remove("closed");
     });
     // Cards settle in, one after another.
     function cascade() {
