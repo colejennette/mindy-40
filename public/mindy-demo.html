@@ -302,11 +302,11 @@
         for (const p of parts) {
           if (p.life <= 0) continue;
           alive = true;
-          p.vy += .18; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+          const f = 1 / SLOW; p.vy += .18 * f; p.vx *= 1 - .015 * f; p.vy *= 1 - .015 * f; p.x += p.vx * f; p.y += p.vy * f; p.rot += p.vr * f; p.life -= p.decay * f;
           cx2.save(); cx2.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4)); cx2.translate(p.x, p.y); cx2.rotate(p.rot); cx2.fillStyle = p.c;
           draw(pal.shape, p.r); cx2.restore();
         }
-        if (alive && t - t0 < 2600) requestAnimationFrame(frame); else cx2.clearRect(0, 0, innerWidth, innerHeight);
+        if (alive && t - t0 < 2600 * SLOW) requestAnimationFrame(frame); else cx2.clearRect(0, 0, innerWidth, innerHeight);
       })(t0);
     }
     function draw(shape, r) {
@@ -319,7 +319,8 @@
 
     // ----- The opening ceremony -----
     let skipping = false, skipNow = () => {};
-    const D = (ms) => (skipping || reduce ? 1 : ms);
+    const SLOW = Math.min(10, +params.get("slow") || 1);
+    const D = (ms) => (skipping || reduce ? 1 : ms * SLOW);
     const run = (el, kf, ms, ease = "ease", delay = 0) => el.animate(kf, { duration: D(ms), delay: skipping ? 0 : delay, easing: ease, fill: "forwards" }).finished;
 
     async function openPiece(i, cell) {
