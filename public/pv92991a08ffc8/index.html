@@ -7,6 +7,10 @@
   <meta name="theme-color" content="#f4ede4">
   <title>Happy 40th, Mindy</title>
   <script>
+window.__log=[];function __show(m){__log.push(m);let d=document.getElementById("__dbg");if(!d){d=document.createElement("pre");d.id="__dbg";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;color:#900;font:11px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;margin:0";document.body.appendChild(d);}d.textContent=__log.join("\n");}
+addEventListener("error",e=>__show("E: "+e.message+" @"+e.lineno));addEventListener("unhandledrejection",e=>__show("R: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason)));
+</script>
+<script>
 sessionStorage.setItem("m40-key","mock");
 (function(){const of=window.fetch;window.fetch=async function(u,o){u=String(u);
 if(u.startsWith("/api/admin/list"))return new Response(JSON.stringify({videos:[
