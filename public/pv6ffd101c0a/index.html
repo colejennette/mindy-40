@@ -260,7 +260,7 @@ return of(u,o);};})();
     let ac = null;
     function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} }
     function tone(freq, at, len, vol, type = "sine") {
-      if (!ac) return;
+      if (!ac || !isFinite(freq)) return;
       const o = ac.createOscillator(), g = ac.createGain();
       o.type = type; o.frequency.value = freq;
       g.gain.setValueAtTime(0, ac.currentTime + at);
@@ -268,7 +268,8 @@ return of(u,o);};})();
       g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + at + len);
       o.connect(g).connect(ac.destination); o.start(ac.currentTime + at); o.stop(ac.currentTime + at + len + .05);
     }
-    function pop(h) {
+    function pop(h) { try { popSound(h); } catch (e) {} }
+    function popSound(h) {
       if (!ac) return;
       const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * .08, ac.sampleRate), d = b.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
@@ -276,7 +277,7 @@ return of(u,o);};})();
       f.type = "bandpass"; f.frequency.value = 1400; g.gain.value = .25;
       n.buffer = b; n.connect(f).connect(g).connect(ac.destination); n.start();
       const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-      const a = scale[h % 4], c = scale[2 + (h >> 2) % 4];
+      const a = scale[(h >>> 0) % 4], c = scale[2 + (h >>> 2) % 4];
       tone(a, .04, .5, .07); tone(c, .14, .8, .06); tone(c * 2, .14, .5, .015);
     }
     function rattle() { for (let i = 0; i < 3; i++) tone(180 + i * 30, i * .12, .06, .03, "triangle"); }
