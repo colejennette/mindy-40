@@ -441,7 +441,6 @@
       tone(659.25, 0, .5, .05); tone(987.77, .12, .9, .045);
       const tag = lid.querySelector(".tag"), l = lid.querySelector(".door.l"), r = lid.querySelector(".door.r");
       await run(tag, [{ transform: "translate(-50%, -50%) scale(1)" }, { transform: "translate(-50%, -50%) scale(1.06)", offset: .4 }, { transform: "translate(-50%, -50%) scale(.5)", opacity: 0 }], 380, "ease-in");
-      $("wrap").classList.remove("closed");
       run(l, [{ transform: "none" }, { transform: "rotateY(-12deg) translateX(-6px)", offset: .25 }, { transform: "rotateY(-70deg) translateX(-40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
       await run(r, [{ transform: "none" }, { transform: "rotateY(12deg) translateX(6px)", offset: .25 }, { transform: "rotateY(70deg) translateX(40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
       lid.remove(); sessionStorage.setItem("m40-lid", "1");
