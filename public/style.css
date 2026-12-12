@@ -133,3 +133,16 @@ textarea.clue-input { min-height: 0; resize: none; }
 .help-title { color: var(--ink); font-weight: 600; font-size: .9375rem; }
 .help-sub { color: var(--ink); font-weight: 500; margin-bottom: 4px !important; }
 .help-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* Clue helper: small sample cards like Mindy's page */
+.clue-help { margin-top: 2px; margin-bottom: 6px; }
+.mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 14px; }
+.mini { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; background: var(--bg); color: var(--ink); overflow: hidden;
+  box-shadow: 0 10px 16px -12px rgba(60,30,20,.45), 0 1px 3px rgba(60,30,20,.12); }
+.mini:nth-child(1) { transform: rotate(-1.5deg); } .mini:nth-child(3) { transform: rotate(1.2deg); }
+.mini::before { content: ""; position: absolute; inset: 5px; border: 1px solid currentColor; opacity: .28; border-radius: 7px; }
+.mini span { position: absolute; top: 10px; left: 0; right: 0; text-align: center; font-size: .5rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.mini b { position: absolute; inset: 22% 10% 26%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .72rem; font-weight: 600; line-height: 1.2; }
+.mini:first-child b { font-size: .95rem; }
+.mini i { position: absolute; bottom: 9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6dc9c, #d6ac5a 60%, #b98e3f); }
+.clue-help .help-sub { margin-bottom: 0 !important; font-weight: 500; }
