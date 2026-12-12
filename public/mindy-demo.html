@@ -207,7 +207,7 @@
     function style(p, i) {
       const h = hash(p.id);
       const col = COLORS[(i * 5 + (h % 3)) % COLORS.length];
-      return { h, col, pal: PAL[(h >> 7) % PAL.length], tilt: ((h % 5) - 2) * .45 };
+      return { h, col, pal: PAL[(h >>> 7) % PAL.length], tilt: ((h % 5) - 2) * .45 };
     }
 
     function fontFor(t) { const n = t.length; return n <= 8 ? 1.5 : n <= 16 ? 1.2 : n <= 28 ? 1 : n <= 42 ? .9 : .82; }
