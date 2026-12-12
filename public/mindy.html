@@ -4,47 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f4ede4">
   <title>Happy 40th, Mindy</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    main { max-width: 1040px; padding-top: 56px; }
-    .hero { text-align: center; max-width: 560px; margin: 0 auto 8px; }
-    .hero .eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 600; margin: 0 0 12px; }
-    .hero h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.03em; margin-bottom: 12px; }
-    .hero p { color: var(--muted); margin: 0; font-size: 1.0625rem; }
-    .cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; padding: 48px 0 24px; min-height: 40vh; }
-    .clue { background: none; border: 0; padding: 6px 4px; font: inherit; cursor: pointer; color: var(--ink); line-height: 1.15; letter-spacing: -.015em; text-align: center; max-width: 100%;
-            animation: drift var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate; transition: color .15s; }
-    .clue:hover, .clue:focus-visible { color: var(--accent); outline: none; }
-    .clue:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
-    .clue.seen { color: #a3a39e; }
-    .clue.seen:hover { color: var(--accent); }
-    .s1 { font-size: 1.0625rem; font-weight: 500; } .s2 { font-size: 1.375rem; font-weight: 500; }
-    .s3 { font-size: 1.75rem; font-weight: 600; } .s4 { font-size: 2.25rem; font-weight: 600; }
-    .soft { color: var(--body); }
-    @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 2px), var(--dy, -6px)); } }
-    @media (max-width: 560px) { .s3 { font-size: 1.5rem; } .s4 { font-size: 1.875rem; } .cloud { gap: 10px 16px; } }
-    @media (prefers-reduced-motion: reduce) { .clue { animation: none; } }
-    .foot { text-align: center; color: var(--muted); font-size: .875rem; margin-top: 16px; }
+    :root { --cream: #f4ede4; --choc: #2b1911; --gold: #e2bf74; --rust: #b4432f; }
+    body { background: var(--cream); }
+    .topbar { background: var(--cream); border-color: #e6dccf; }
+    main { max-width: 920px; padding-top: 40px; padding-bottom: 64px; }
+    .hero { text-align: center; max-width: 560px; margin: 0 auto 28px; }
+    .hero .eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--rust); font-weight: 600; margin: 0 0 10px; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -.03em; margin-bottom: 10px; }
+    .hero p { color: #6f655c; margin: 0; font-size: 1rem; }
 
-    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.94); display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .sheet { width: 100%; max-width: 760px; color: #fff; }
-    .sheet .q { font-size: clamp(1.375rem, 4vw, 1.875rem); font-weight: 600; letter-spacing: -.02em; margin: 0 0 16px; line-height: 1.2; }
-    .sheet video { width: 100%; max-height: 66vh; background: #000; border-radius: 10px; display: block; }
-    .sheet .loading { aspect-ratio: 16 / 9; max-height: 66vh; border-radius: 10px; background: #000; color: #bdbdb8; display: flex; align-items: center; justify-content: center; font-size: .9375rem; }
-    .sheet .bar { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 40px; }
-    .sheet .who { flex: 1; min-width: 0; font-size: 1.0625rem; }
-    .sheet .who .from { color: #9a9a96; font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; display: block; }
-    .sheet .who strong { font-weight: 600; animation: reveal .4s ease-out; display: inline-block; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    .sheet button { padding: 9px 15px; border-radius: 8px; font-weight: 500; font-size: .875rem; cursor: pointer; font-family: inherit; }
-    .sheet .reveal { background: #fff; color: var(--ink); border: 0; }
-    .sheet .close { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    /* The cards */
+    .boxwrap { position: relative; perspective: 1400px; }
+    .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 760px) { .tray { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .tray { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+    .cell { position: relative; aspect-ratio: 4 / 5; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; transform: rotate(var(--tilt, 0deg)); transition: transform .2s ease; }
+    .cell:hover, .cell:focus-visible { transform: rotate(0deg) translateY(-3px); }
+    .cell:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; border-radius: 16px; }
+    .piece { position: absolute; inset: 0; border-radius: 14px; background: var(--bg); color: var(--ink); overflow: hidden;
+             box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 22px -14px rgba(60,30,20,.55), 0 2px 4px rgba(60,30,20,.12); }
+    .piece.light { box-shadow: 0 0 0 1px #e3d6c4 inset, 0 14px 22px -14px rgba(60,30,20,.35), 0 2px 4px rgba(60,30,20,.08); }
+    .piece::before { content: ""; position: absolute; inset: 7px; border: 1px solid currentColor; opacity: .28; border-radius: 9px; }
+    .piece .no { position: absolute; top: 15px; left: 0; right: 0; text-align: center; font-size: .625rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+    .piece .seal { position: absolute; bottom: 14px; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6dc9c, #d6ac5a 60%, #b98e3f);
+                   box-shadow: 0 2px 3px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+    .piece .seal svg { width: 12px; height: 12px; }
+    .label { position: absolute; inset: 22% 13% 24%; display: flex; align-items: center; justify-content: center; text-align: center;
+             font-weight: 600; line-height: 1.2; letter-spacing: -.012em; overflow-wrap: anywhere; }
+    .piece .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); background-size: 260% 100%;
+                    background-position: 130% 0; animation: shine 6s ease-in-out var(--d, 0s) infinite; pointer-events: none; }
+    @keyframes shine { 0%, 78% { background-position: 130% 0; } 92%, 100% { background-position: -30% 0; } }
+    .cell.opened .piece { display: none; }
+    .empty { position: absolute; inset: 0; border-radius: 14px; border: 1.5px dashed #d3c3ae; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             text-align: center; padding: 14px; color: var(--choc); font-size: .9375rem; line-height: 1.2; background: rgba(255,255,255,.35); }
+    .empty small { display: block; font-size: .625rem; text-transform: uppercase; letter-spacing: .16em; color: #9a8a78; margin-bottom: 5px; font-weight: 600; }
+    .empty b { font-weight: 700; overflow-wrap: anywhere; }
+    .empty i { display: block; margin-top: 8px; font-size: .75rem; color: #9a8a78; overflow-wrap: anywhere; }
+
+    /* The cover: two doors that open once per visit */
+    .boxwrap.closed .tray { max-height: min(70vh, 620px); overflow: hidden; }
+    .cover { position: absolute; inset: -8px; z-index: 5; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; }
+    .door { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(160deg, #c4523b, #9a3725); box-shadow: 0 30px 60px -24px rgba(80,20,10,.55); }
+    .door.l { left: 0; border-radius: 18px 0 0 18px; transform-origin: 0 50%; }
+    .door.r { right: 0; border-radius: 0 18px 18px 0; transform-origin: 100% 50%; }
+    .door::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(#e9c97f, #f6e2a8, #e9c97f); }
+    .door.l::after { right: 0; } .door.r::after { left: 0; }
+    .cover .tag { position: absolute; left: 50%; top: min(50%, 36vh); transform: translate(-50%, -50%); background: #fbf6ee; color: var(--choc); border-radius: 14px; padding: 20px 28px; text-align: center;
+                  box-shadow: 0 12px 28px -8px rgba(0,0,0,.45); min-width: 230px; }
+    .cover .tag .t1 { font-size: .6875rem; text-transform: uppercase; letter-spacing: .14em; color: var(--rust); font-weight: 700; }
+    .cover .tag .t2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 2px; }
+    .cover .tag .t3 { font-size: .875rem; color: #6f655c; }
+    .cover .tag .t4 { margin-top: 12px; font-size: .8125rem; font-weight: 600; color: var(--rust); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    .foot { text-align: center; color: #8a7e72; font-size: .875rem; margin-top: 18px; }
+    .foot button { background: none; border: 0; color: #8a7e72; text-decoration: underline; font: inherit; cursor: pointer; padding: 0 4px; }
+
+    /* The opening */
+    .fx { position: fixed; inset: 0; z-index: 60; }
+    .fx .back { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #3a2117, #120a06 75%); opacity: 0; }
+    .fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .fly { position: fixed; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+    .fly .wob { position: absolute; inset: 0; }
+    .fly .piece { inset: 0; transition: none; }
+    .glow { position: absolute; inset: -60%; border-radius: 50%; opacity: 0; pointer-events: none; }
+    .flash { position: fixed; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; opacity: 0;
+             background: radial-gradient(circle, rgba(255,250,235,1) 0%, rgba(255,236,190,.75) 25%, rgba(255,220,150,0) 65%); }
+    .namecard { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: #fbf3e6; width: min(88vw, 560px); opacity: 0; pointer-events: none; }
+    .namecard .from { font-size: .75rem; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); font-weight: 600; }
+    .namecard .nm { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 8px 0 10px; }
+    .namecard .cl { font-size: .9375rem; color: #c9b9a3; font-style: italic; }
+    .namecard .wait { margin-top: 18px; font-size: .8125rem; color: #a8957d; min-height: 1em; }
+    .player { position: fixed; left: 50%; top: 50%; width: min(92vw, 760px); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+    .player.on { pointer-events: auto; }
+    .player .hd { color: #fbf3e6; margin-bottom: 12px; }
+    .player .hd .from { font-size: .6875rem; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); font-weight: 600; }
+    .player .hd .nm { font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; }
+    .player video { width: 100%; max-height: 62vh; background: #000; border-radius: 12px; display: block; }
+    .player .row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+    .player .row .cl { color: #a8957d; font-size: .875rem; font-style: italic; min-width: 0; }
+    .player button { padding: 10px 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: .875rem; cursor: pointer; }
+    .player .close { background: #fbf3e6; color: var(--choc); border: 0; flex: none; }
+    .player .tapplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(251,243,230,.95); color: var(--choc); border: 0; padding: 14px 22px; }
+    .skip { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: rgba(251,243,230,.45); font-size: .75rem; letter-spacing: .06em; pointer-events: none; }
+
     #gate { max-width: 380px; margin: 24px auto; }
+    @media (prefers-reduced-motion: reduce) { .piece .shine, .cover .tag .t4 { animation: none; } }
   </style>
 </head>
 <body>
@@ -62,23 +114,30 @@
       <div class="hero">
         <p class="eyebrow">Happy 40th</p>
         <h1>Mindy, these are for you.</h1>
-        <p id="sub">Every line is a clue from someone who loves you. Tap one and guess who it is.</p>
+        <p>Each one hides a message from someone who loves you. Read the clue, guess who, then tap to open it.</p>
       </div>
-      <div id="cloud" class="cloud"></div>
+      <div id="wrap" class="boxwrap closed">
+        <div id="tray" class="tray"></div>
+        <button id="lid" class="cover" aria-label="Open">
+          <span class="door l"></span><span class="door r"></span>
+          <span class="tag"><span class="t1" style="display:block">Happy 40th</span><span class="t2" style="display:block">Mindy</span><span id="lid-count" class="t3" style="display:block"></span><span class="t4" style="display:block">Tap to open</span></span>
+        </button>
+      </div>
       <p id="foot" class="foot"></p>
     </section>
   </main>
 
-  <div id="modal" class="modal" hidden>
-    <div class="sheet">
-      <p id="m-clue" class="q"></p>
-      <div id="stage"></div>
-      <div class="bar">
-        <div id="m-who" class="who"></div>
-        <button id="m-reveal" class="reveal">Who is it?</button>
-        <button id="m-close" class="close">Close</button>
-      </div>
+  <div id="fx" class="fx" hidden>
+    <div class="back"></div>
+    <canvas id="cv"></canvas>
+    <div id="flash" class="flash"></div>
+    <div id="namecard" class="namecard"><div class="from">From</div><div class="nm"></div><div class="cl"></div><div class="wait"></div></div>
+    <div id="player" class="player">
+      <div class="hd"><div class="from">From</div><div class="nm"></div></div>
+      <div id="vbox" style="position:relative"></div>
+      <div class="row"><span class="cl"></span><button class="close" id="btn-close">Back</button></div>
     </div>
+    <div id="skip" class="skip">Tap to skip</div>
   </div>
 
   <script>
@@ -86,15 +145,18 @@
     const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(location.search);
     let key = params.get("key") || sessionStorage.getItem("m40-key") || "";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cache = {};
-    let videos = [];
-    let current = null;
-    const seen = new Set(JSON.parse(localStorage.getItem("m40-seen") || "[]"));
+    let pieces = [];
+    let busy = false;
+    const SEEN = "m40-opened";
+    if (params.has("fresh")) { localStorage.removeItem(SEEN); sessionStorage.removeItem("m40-lid"); }
+    const seen = new Set(JSON.parse(localStorage.getItem(SEEN) || "[]"));
 
     const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), "x-admin-key": key } });
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-    const clueOf = (v) => (v.clue && v.clue.trim()) || "A message for you";
+    const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     async function load() {
       const r = await api("/api/admin/list");
@@ -103,85 +165,275 @@
       sessionStorage.setItem("m40-key", key);
       if (params.get("key")) history.replaceState(null, "", location.pathname);
       $("gate").hidden = true; $("page").hidden = false;
-      videos = (await r.json()).videos.filter((v) => v.status === "complete");
-      // A steady but mixed order, so it reads as a cloud and not a list.
-      videos.sort((a, b) => hash(a.id) - hash(b.id));
+      const real = (await r.json()).videos.filter((v) => v.status === "complete");
+      real.sort((a, b) => hash(a.id) - hash(b.id));
+      pieces = real.map((v) => ({ ...v, src: v.id, clue: (v.clue && v.clue.trim()) || "A message for you" }));
       render();
+      $("lid-count").textContent = `${pieces.length} little gift${pieces.length === 1 ? "" : "s"} inside`;
+      if (sessionStorage.getItem("m40-lid") || !pieces.length) { $("lid").remove(); $("wrap").classList.remove("closed"); cascade(); }
+      // Warm up the first couple of videos so the first openings feel instant.
+      setTimeout(() => real.slice(0, 2).forEach((v) => getBlob(v.id).catch(() => {})), 1200);
+    }
+
+    // ----- Cards -----
+    const COLORS = [
+      { bg: "#b4432f", ink: "#fbf1e4" }, { bg: "#2f5246", ink: "#f3ead8" }, { bg: "#fbf6ee", ink: "#2b1911", light: true },
+      { bg: "#d9a441", ink: "#2b1911" }, { bg: "#24324a", ink: "#f1e8d6" }, { bg: "#5a2e44", ink: "#f6e9dc" },
+    ];
+    const PAL = [
+      { glow: "rgba(242,205,120,.55)", cols: ["#f6d785", "#e7b54b", "#fff4cf", "#ffffff"], shape: "star" },
+      { glow: "rgba(236,140,140,.5)", cols: ["#f0a3a1", "#d9606a", "#fde3df", "#ffffff"], shape: "heart" },
+      { glow: "rgba(250,230,200,.5)", cols: ["#b4432f", "#f2c14e", "#5b8e7d", "#f6efe6", "#7a9cc6"], shape: "rect" },
+      { glow: "rgba(214,170,120,.5)", cols: ["#f3e6cf", "#c08a5a", "#e2bf74", "#fbf6ee"], shape: "circle" },
+    ];
+    const ICON = {
+      star: '<path d="M6 0.6l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 8.8 2.8 10.5l.6-3.6L.8 4.4l3.6-.5z"/>',
+      heart: '<path d="M6 10.6C2.6 8.3.6 6.4.6 4 .6 2.3 1.9 1 3.5 1 4.6 1 5.4 1.6 6 2.5 6.6 1.6 7.4 1 8.5 1c1.6 0 2.9 1.3 2.9 3 0 2.4-2 4.3-5.4 6.6z"/>',
+      rect: '<rect x="1.5" y="1.5" width="9" height="9" rx="1.5" transform="rotate(45 6 6)"/>',
+      circle: '<circle cx="6" cy="6" r="3.6"/>',
+    };
+
+    function style(p, i) {
+      const h = hash(p.id);
+      const col = COLORS[i % COLORS.length];
+      return { h, col, pal: PAL[(h >>> 7) % PAL.length], tilt: ((h % 5) - 2) * .45 };
+    }
+
+    function fontFor(t) { const n = t.length; return n <= 8 ? 1.5 : n <= 16 ? 1.2 : n <= 28 ? 1 : n <= 42 ? .9 : .82; }
+
+    function pieceHTML(p, s, i) {
+      return `<div class="piece${s.col.light ? " light" : ""}" style="--bg:${s.col.bg};--ink:${s.col.ink}">
+        <span class="no">No. ${i + 1}</span>
+        <div class="label" style="font-size:${fontFor(p.clue)}rem">${esc(p.clue)}</div>
+        <span class="seal"><svg viewBox="0 0 12 12" fill="${s.col.light ? "#b4432f" : s.col.bg}">${ICON[s.pal.shape]}</svg></span>
+        <span class="shine" style="--d:${(s.h % 60) / 10}s"></span></div>`;
     }
 
     function render() {
-      if (!videos.length) { $("cloud").innerHTML = ""; $("foot").textContent = "Nothing here yet."; return; }
-      $("cloud").innerHTML = videos.map((v) => {
-        const h = hash(v.id), text = clueOf(v);
-        const size = text.length > 34 ? 1 : text.length > 18 ? 2 + (h % 2 ? 0 : -1) : 2 + (h % 3);
-        const style = `--dur:${6 + (h % 5)}s;--delay:-${h % 7}s;--dx:${(h % 7) - 3}px;--dy:${-3 - (h % 6)}px`;
-        return `<button class="clue s${Math.max(1, Math.min(4, size))}${h % 4 === 0 ? " soft" : ""}${seen.has(v.id) ? " seen" : ""}" data-id="${v.id}" style="${style}">${esc(text)}</button>`;
+      const tray = $("tray");
+      if (!pieces.length) { tray.innerHTML = ""; $("foot").textContent = "No messages yet."; return; }
+      tray.innerHTML = pieces.map((p, i) => {
+        const s = style(p, i);
+        const opened = seen.has(p.id);
+        return `<button class="cell${opened ? " opened" : ""}" data-i="${i}" style="--tilt:${opened ? 0 : s.tilt}deg" aria-label="${esc(p.clue)}">
+          ${opened ? `<span class="empty"><small>From</small><b>${esc(p.name)}</b><i>${esc(p.clue)}</i></span>` : pieceHTML(p, s, i)}</button>`;
       }).join("");
-      $("foot").textContent = `${videos.length} message${videos.length === 1 ? "" : "s"}${seen.size ? ` · ${[...seen].filter((id) => videos.some((v) => v.id === id)).length} opened` : ""}`;
+      const n = pieces.filter((p) => seen.has(p.id)).length;
+      $("foot").textContent = n === pieces.length ? "You opened every one. Happy birthday, Mindy." : `${n} of ${pieces.length} opened`;
     }
 
-    async function getBlob(v, onProgress) {
-      if (cache[v.id]) return cache[v.id];
-      const bufs = [];
-      for (let n = 0; n < v.chunks; n++) {
-        let r;
-        for (let t = 0; t < 4; t++) {
-          r = await api(`/api/admin/chunk?id=${v.id}&n=${n}`);
-          if (r.ok) break;
-          await new Promise((res) => setTimeout(res, 800 * (t + 1)));
+    async function getBlob(srcId) {
+      if (cache[srcId]) return cache[srcId];
+      return (cache[srcId] = (async () => {
+        const v = pieces.find((p) => p.src === srcId);
+        const bufs = [];
+        for (let n = 0; n < v.chunks; n++) {
+          let r;
+          for (let t = 0; t < 4; t++) {
+            r = await api(`/api/admin/chunk?id=${srcId}&n=${n}`);
+            if (r.ok) break;
+            await sleep(800 * (t + 1));
+          }
+          if (!r.ok) throw new Error("part " + n);
+          bufs.push(await r.arrayBuffer());
         }
-        if (!r.ok) throw new Error("part " + n);
-        bufs.push(await r.arrayBuffer());
-        onProgress && onProgress(Math.round(((n + 1) / v.chunks) * 100));
-      }
-      const type = v.ext === "webm" ? "video/webm" : v.ext === "mov" ? "video/quicktime" : "video/mp4";
-      return (cache[v.id] = new Blob(bufs, { type }));
+        const type = v.ext === "webm" ? "video/webm" : v.ext === "mov" ? "video/quicktime" : "video/mp4";
+        return new Blob(bufs, { type });
+      })().catch((e) => { delete cache[srcId]; throw e; }));
     }
 
-    function reveal() {
-      if (!current) return;
-      $("m-who").innerHTML = `<span class="from">From</span><strong>${esc(current.name)}</strong>`;
-      $("m-reveal").hidden = true;
+    // ----- Sound: a soft pop and a two-note chime, different notes each time -----
+    let ac = null;
+    function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} }
+    function tone(freq, at, len, vol, type = "sine") {
+      if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, ac.currentTime + at);
+      g.gain.linearRampToValueAtTime(vol, ac.currentTime + at + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + at + len);
+      o.connect(g).connect(ac.destination); o.start(ac.currentTime + at); o.stop(ac.currentTime + at + len + .05);
+    }
+    function pop(h) {
+      if (!ac) return;
+      const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * .08, ac.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const f = ac.createBiquadFilter(), g = ac.createGain();
+      f.type = "bandpass"; f.frequency.value = 1400; g.gain.value = .25;
+      n.buffer = b; n.connect(f).connect(g).connect(ac.destination); n.start();
+      const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+      const a = scale[h % 4], c = scale[2 + (h >> 2) % 4];
+      tone(a, .04, .5, .07); tone(c, .14, .8, .06); tone(c * 2, .14, .5, .015);
+    }
+    function rattle() { for (let i = 0; i < 3; i++) tone(180 + i * 30, i * .12, .06, .03, "triangle"); }
+
+    // ----- Particles -----
+    const cv = $("cv"), cx2 = cv.getContext("2d");
+    function burst(x, y, pal) {
+      if (reduce) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const parts = Array.from({ length: 70 }, (_, i) => {
+        const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 8;
+        return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .35,
+                 c: pal.cols[i % pal.cols.length], life: 1, decay: .008 + Math.random() * .01 };
+      });
+      const t0 = performance.now();
+      (function frame(t) {
+        cx2.clearRect(0, 0, innerWidth, innerHeight);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          const f = 1 / SLOW; p.vy += .18 * f; p.vx *= 1 - .015 * f; p.vy *= 1 - .015 * f; p.x += p.vx * f; p.y += p.vy * f; p.rot += p.vr * f; p.life -= p.decay * f;
+          cx2.save(); cx2.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4)); cx2.translate(p.x, p.y); cx2.rotate(p.rot); cx2.fillStyle = p.c;
+          draw(pal.shape, p.r); cx2.restore();
+        }
+        if (alive && t - t0 < 2600 * SLOW) requestAnimationFrame(frame); else cx2.clearRect(0, 0, innerWidth, innerHeight);
+      })(t0);
+    }
+    function draw(shape, r) {
+      const c = cx2;
+      if (shape === "rect") { c.fillRect(-r, -r * .45, r * 2, r * .9); return; }
+      if (shape === "circle") { c.beginPath(); c.arc(0, 0, r * .7, 0, 7); c.fill(); return; }
+      if (shape === "heart") { c.beginPath(); c.moveTo(0, r * .9); c.bezierCurveTo(-r * 1.4, -r * .1, -r * .6, -r * 1.2, 0, -r * .35); c.bezierCurveTo(r * .6, -r * 1.2, r * 1.4, -r * .1, 0, r * .9); c.fill(); return; }
+      c.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .38 : r; c.lineTo(Math.cos(i * Math.PI / 4) * rr, Math.sin(i * Math.PI / 4) * rr); } c.closePath(); c.fill();
     }
 
-    async function open(v) {
-      current = v;
-      $("m-clue").textContent = clueOf(v);
-      $("m-who").innerHTML = "";
-      $("m-reveal").hidden = false;
-      $("stage").innerHTML = '<div class="loading" id="m-load">Loading…</div>';
-      $("modal").hidden = false;
+    // ----- The opening ceremony -----
+    let skipping = false, skipNow = () => {};
+    const SLOW = Math.min(10, +params.get("slow") || 1);
+    const D = (ms) => (skipping || reduce ? 1 : ms * SLOW);
+    const run = (el, kf, ms, ease = "ease", delay = 0) => el.animate(kf, { duration: D(ms), delay: skipping ? 0 : delay, easing: ease, fill: "forwards" }).finished;
+
+    async function openPiece(i, cell) {
+      if (busy) return;
+      busy = true; skipping = false;
+      const skipP = new Promise((res) => (skipNow = res));
+      const p = pieces[i], s = style(p, i);
+      audio();
+      // Prepare the video inside the tap, so phones allow it to play with sound later.
+      const vid = document.createElement("video");
+      vid.playsInline = true; vid.setAttribute("playsinline", ""); vid.preload = "auto";
+      try { vid.play().catch(() => {}); } catch (e) {}
+      const blobP = getBlob(p.src);
+      blobP.catch(() => {});
+
+      if (seen.has(p.id)) return showPlayer(p, vid, blobP, true);
+
+      const fx = $("fx"), back = fx.querySelector(".back");
+      fx.hidden = false; $("skip").style.opacity = 1;
       document.body.style.overflow = "hidden";
-      seen.add(v.id); localStorage.setItem("m40-seen", JSON.stringify([...seen]));
-      try {
-        const blob = await getBlob(v, (p) => { const el = $("m-load"); if (el) el.textContent = `Loading ${p}%`; });
-        if (current !== v) return;
-        const vid = document.createElement("video");
-        vid.controls = true; vid.playsInline = true; vid.src = URL.createObjectURL(blob);
-        vid.addEventListener("ended", reveal);
-        $("stage").innerHTML = ""; $("stage").appendChild(vid);
-        vid.play().catch(() => {});
-      } catch (e) {
-        if (current === v) $("stage").innerHTML = '<div class="loading">Couldn\'t load this one. Close and try again.</div>';
-      }
+      const src = cell.querySelector(".piece"), r = src.getBoundingClientRect();
+      cell.style.transform = "none";
+      const fly = document.createElement("div");
+      fly.className = "fly";
+      fly.style.width = r.width + "px"; fly.style.height = r.height + "px";
+      fly.innerHTML = `<div class="wob"><div class="glow" style="background:radial-gradient(circle, ${s.pal.glow}, rgba(0,0,0,0) 62%)"></div>${pieceHTML(p, s, i)}</div>`;
+      fx.insertBefore(fly, $("flash"));
+      src.style.visibility = "hidden";
+      const w = Math.min(innerWidth * .62, innerHeight * .4 * .8, 280), k = w / r.width, hgt = r.height * k;
+      const tx = innerWidth / 2 - w / 2, ty = innerHeight * .46 - hgt / 2;
+      const T0 = `translate(${r.left}px, ${r.top}px) scale(1)`;
+      const wob = fly.querySelector(".wob"), glow = fly.querySelector(".glow");
+
+      // 1. It lifts off the page and the room dims.
+      run(back, [{ opacity: 0 }, { opacity: 1 }], 380);
+      await run(fly, [{ transform: T0 }, { transform: `translate(${r.left}px, ${r.top - 10}px) scale(1.08)` }], 200, "ease-out");
+      // 2. It floats to the middle and grows, so she can read the clue up close.
+      await run(fly, [{ transform: `translate(${r.left}px, ${r.top - 10}px) scale(1.08)` }, { transform: `translate(${tx}px, ${ty}px) scale(${k})` }], 520, "cubic-bezier(.2,.85,.25,1)");
+      // 3. A beat of anticipation: it trembles and starts to glow.
+      rattle();
+      run(glow, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.15)" }], 700, "ease-in");
+      await run(wob, [0, -3, 3, -5, 5, -8, 8, -4, 0].map((d, j) => ({ transform: `rotate(${d}deg) scale(${1 + j * .012})` })), 720, "ease-in");
+      // 4. It pops open: flash, burst, chime.
+      const cxp = innerWidth / 2, cyp = innerHeight * .46;
+      const fl = $("flash"); fl.style.left = cxp + "px"; fl.style.top = cyp + "px";
+      pop(s.h);
+      burst(cxp, cyp, s.pal);
+      run(fl, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)", offset: .3 }, { opacity: 0, transform: "scale(2)" }], 520, "ease-out");
+      const half = (side) => {
+        const el = wob.cloneNode(true); el.querySelector(".glow").remove();
+        el.style.clipPath = side < 0 ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)";
+        fly.appendChild(el);
+        return run(el, [{ transform: "none", opacity: 1 }, { transform: `translate(${side * 38}%, 34%) rotate(${side * 28}deg)`, opacity: 0 }], 620, "cubic-bezier(.4,0,.8,.6)");
+      };
+      wob.style.visibility = "hidden";
+      half(-1); half(1);
+      // 5. The name comes first.
+      const nc = $("namecard");
+      nc.querySelector(".nm").textContent = p.name || "Someone who loves you";
+      nc.querySelector(".cl").textContent = `“${p.clue}”`;
+      nc.querySelector(".wait").textContent = "";
+      await run(nc, [{ opacity: 0, transform: "translate(-50%, -42%) scale(.7)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1.04)", offset: .7 }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }], 520, "ease-out", 120);
+      fly.remove();
+      // Let it land, then go to the video as soon as it's ready.
+      const hold = Promise.race([sleep(D(1500)), skipP]);
+      let ready = false; blobP.then(() => (ready = true), () => (ready = true));
+      await hold;
+      if (!ready) nc.querySelector(".wait").textContent = "Getting your video ready…";
+      await blobP.catch(() => {});
+      seen.add(p.id); localStorage.setItem(SEEN, JSON.stringify([...seen]));
+      $("skip").style.opacity = 0;
+      await run(nc, [{ opacity: 1, transform: "translate(-50%, -50%) scale(1)" }, { opacity: 0, transform: "translate(-50%, -70%) scale(.85)" }], 380, "ease-in");
+      return showPlayer(p, vid, blobP, false);
     }
 
-    function close() {
-      const vid = $("stage").querySelector("video");
-      if (vid) { vid.pause(); URL.revokeObjectURL(vid.src); }
-      $("stage").innerHTML = ""; $("modal").hidden = true; current = null;
-      document.body.style.overflow = "";
+    async function showPlayer(p, vid, blobP, direct) {
+      const fx = $("fx"), pl = $("player"), back = fx.querySelector(".back");
+      fx.hidden = false; $("skip").style.opacity = 0;
+      document.body.style.overflow = "hidden";
+      if (direct) run(back, [{ opacity: 0 }, { opacity: 1 }], 300);
+      pl.querySelector(".hd .nm").textContent = p.name || "";
+      pl.querySelector(".row .cl").textContent = `“${p.clue}”`;
+      const box = $("vbox"); box.innerHTML = "";
+      try {
+        const blob = await blobP;
+        vid.controls = true; vid.src = URL.createObjectURL(blob);
+        box.appendChild(vid);
+      } catch (e) {
+        box.innerHTML = '<div style="aspect-ratio:16/9;border-radius:12px;background:#000;color:#bba;display:flex;align-items:center;justify-content:center">Couldn\'t load this one. Go back and try again.</div>';
+      }
+      pl.classList.add("on");
+      await run(pl, [{ opacity: 0, transform: "translate(-50%, -46%) scale(.97)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }], 420, "ease-out");
+      if (vid.src) vid.play().catch(() => {
+        const b = document.createElement("button"); b.className = "tapplay"; b.textContent = "▶  Play";
+        b.onclick = () => { b.remove(); vid.play(); }; box.appendChild(b);
+      });
+    }
+
+    async function closeFx() {
+      const fx = $("fx"), pl = $("player"), back = fx.querySelector(".back");
+      const vid = $("vbox").querySelector("video");
+      if (vid) { vid.pause(); }
+      await Promise.all([run(pl, [{ opacity: 1 }, { opacity: 0 }], 220), run(back, [{ opacity: 1 }, { opacity: 0 }], 260)]);
+      if (vid) URL.revokeObjectURL(vid.src);
+      $("vbox").innerHTML = ""; pl.classList.remove("on");
+      fx.querySelectorAll(".fly").forEach((e) => e.remove());
+      fx.hidden = true; document.body.style.overflow = ""; busy = false;
       render();
     }
 
-    $("cloud").addEventListener("click", (e) => {
-      const b = e.target.closest(".clue"); if (!b) return;
-      const v = videos.find((x) => x.id === b.dataset.id); if (v) open(v);
+    $("btn-close").addEventListener("click", closeFx);
+    $("fx").addEventListener("click", (e) => { if (busy && !$("player").classList.contains("on")) { skipping = true; skipNow(); document.getAnimations().forEach((a) => { try { a.finish(); } catch (x) {} }); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("player").classList.contains("on")) closeFx(); });
+    $("tray").addEventListener("click", (e) => { const c = e.target.closest(".cell"); if (c) openPiece(+c.dataset.i, c); });
+
+    // ----- Opening the cover, once per visit -----
+    $("lid").addEventListener("click", async () => {
+      const lid = $("lid"); audio();
+      tone(659.25, 0, .5, .05); tone(987.77, .12, .9, .045);
+      const tag = lid.querySelector(".tag"), l = lid.querySelector(".door.l"), r = lid.querySelector(".door.r");
+      await run(tag, [{ transform: "translate(-50%, -50%) scale(1)" }, { transform: "translate(-50%, -50%) scale(1.06)", offset: .4 }, { transform: "translate(-50%, -50%) scale(.5)", opacity: 0 }], 380, "ease-in");
+      run(l, [{ transform: "none" }, { transform: "rotateY(-12deg) translateX(-6px)", offset: .25 }, { transform: "rotateY(-70deg) translateX(-40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
+      await run(r, [{ transform: "none" }, { transform: "rotateY(12deg) translateX(6px)", offset: .25 }, { transform: "rotateY(70deg) translateX(40%)", opacity: 0 }], 760, "cubic-bezier(.5,0,.7,.4)");
+      lid.remove(); sessionStorage.setItem("m40-lid", "1");
+      $("wrap").classList.remove("closed");
     });
-    $("m-reveal").addEventListener("click", reveal);
-    $("m-close").addEventListener("click", close);
-    $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) close(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("modal").hidden) close(); });
+    // Cards settle in, one after another.
+    function cascade() {
+      [...$("tray").children].forEach((c, j) => c.firstElementChild && c.firstElementChild.animate([{ opacity: 0, transform: "translateY(12px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: D(380), delay: reduce ? 0 : 150 + j * 50, easing: "cubic-bezier(.2,.8,.3,1.2)", fill: "backwards" }));
+    }
 
     function showGate(msg) {
       $("gate").hidden = false; $("page").hidden = true;
@@ -189,6 +441,7 @@
     }
     $("btn-key").addEventListener("click", () => { key = $("key").value.trim(); load(); });
     $("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-key").click(); });
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!busy) render(); }, 150); });
 
     key ? load() : showGate("");
   })();

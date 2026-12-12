@@ -6,6 +6,20 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#f4ede4">
   <title>Happy 40th, Mindy</title>
+  <script>
+window.__log=[];function __show(m){__log.push(m);let d=document.getElementById("__dbg");if(!d){d=document.createElement("pre");d.id="__dbg";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;color:#900;font:11px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;margin:0";document.body.appendChild(d);}d.textContent=__log.join("\n");}
+addEventListener("error",e=>__show("E: "+e.message+" @"+e.lineno));addEventListener("unhandledrejection",e=>__show("R: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason)));
+</script>
+<script>
+sessionStorage.setItem("m40-key","mock");
+(function(){const of=window.fetch;window.fetch=async function(u,o){u=String(u);
+if(u.startsWith("/api/admin/list"))return new Response(JSON.stringify({videos:[
+{id:"a1",name:"TEST - Claude",clue:"",chunks:1,ext:"mp4",status:"complete"},
+{id:"b2",name:"Cole",clue:"Remember the goat at Halloween...",chunks:1,ext:"mp4",status:"complete"},
+{id:"c3",name:"Phone test",clue:"",chunks:1,ext:"mp4",status:"complete"}]}),{headers:{"content-type":"application/json"}});
+if(u.startsWith("/api/admin/chunk")){await new Promise(r=>setTimeout(r,600));return of("/pv6ffd101c0a/clip.mp4");}
+return of(u,o);};})();
+</script>
   <link rel="stylesheet" href="/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,20 +163,14 @@
     const cache = {};
     let pieces = [];
     let busy = false;
-    const SEEN = "m40-demo-seen";
+    const SEEN = "m40-opened";
+    if (params.has("fresh")) { localStorage.removeItem(SEEN); sessionStorage.removeItem("m40-lid"); }
     const seen = new Set(JSON.parse(localStorage.getItem(SEEN) || "[]"));
 
     const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), "x-admin-key": key } });
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    // Demo only: made-up clues and names, so the box looks full with test videos.
-    const DEMO_CLUES = ["Ramses", "Remember the goat at Halloween...", "Karaoke Tuesdays", "You still have my casserole dish",
-      "Denver, the snowstorm, the minivan", "The pumpkin bread incident", "I'd follow you into any Target", "Lake week",
-      "Still laughing about the GPS lady", "Front row, every Sunday", "Who taught you to parallel park?", "Pancakes at midnight"];
-    const DEMO_NAMES = ["Matt and Jess", "Rachel", "The Thompsons", "Dana", "Coach Mike", "Lauren and Ben", "Grace", "Kelsey", "Sam", "Uncle Rob", "Jordan", "Erin"];
-    const BOX_SIZE = 12;
 
     async function load() {
       const r = await api("/api/admin/list");
@@ -173,18 +181,9 @@
       $("gate").hidden = true; $("page").hidden = false;
       const real = (await r.json()).videos.filter((v) => v.status === "complete");
       real.sort((a, b) => hash(a.id) - hash(b.id));
-      const used = new Set(real.map((v) => (v.clue || "").trim()).filter(Boolean));
-      const spare = DEMO_CLUES.filter((c) => !used.has(c));
-      let sc = 0;
-      pieces = real.map((v) => ({ ...v, src: v.id, clue: (v.clue && v.clue.trim()) || spare[sc++ % spare.length] }));
-      let k = 0;
-      while (real.length && pieces.length < BOX_SIZE) {
-        const base = real[k % real.length];
-        pieces.push({ ...base, id: base.id + "-demo" + k, src: base.id, name: DEMO_NAMES[(k + 3) % DEMO_NAMES.length], clue: spare[sc++ % spare.length] });
-        k++;
-      }
+      pieces = real.map((v) => ({ ...v, src: v.id, clue: (v.clue && v.clue.trim()) || "A message for you" }));
       render();
-      $("lid-count").textContent = `${pieces.length} little gifts inside`;
+      $("lid-count").textContent = `${pieces.length} little gift${pieces.length === 1 ? "" : "s"} inside`;
       if (sessionStorage.getItem("m40-lid") || !pieces.length) { $("lid").remove(); $("wrap").classList.remove("closed"); cascade(); }
       // Warm up the first couple of videos so the first openings feel instant.
       setTimeout(() => real.slice(0, 2).forEach((v) => getBlob(v.id).catch(() => {})), 1200);
@@ -234,9 +233,7 @@
           ${opened ? `<span class="empty"><small>From</small><b>${esc(p.name)}</b><i>${esc(p.clue)}</i></span>` : pieceHTML(p, s, i)}</button>`;
       }).join("");
       const n = pieces.filter((p) => seen.has(p.id)).length;
-      $("foot").innerHTML = n === pieces.length ? `You opened every one. Happy birthday, Mindy. <button id="reset">Reset demo</button>`
-        : `${n} of ${pieces.length} opened${n ? ' <button id="reset">Reset demo</button>' : ""}`;
-      const rb = $("reset"); if (rb) rb.onclick = () => { seen.clear(); localStorage.removeItem(SEEN); sessionStorage.removeItem("m40-lid"); location.reload(); };
+      $("foot").textContent = n === pieces.length ? "You opened every one. Happy birthday, Mindy." : `${n} of ${pieces.length} opened`;
     }
 
     async function getBlob(srcId) {
