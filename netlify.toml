@@ -21,3 +21,8 @@
   from = "/mindy"
   to = "/mindy.html"
   status = 200
+
+[[redirects]]
+  from = "/mindy-demo"
+  to = "/mindy-demo.html"
+  status = 200
