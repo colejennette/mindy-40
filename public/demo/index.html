@@ -148,7 +148,7 @@
     const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-    // Demo only: made-up names and clues, and bundled sample clips. No real videos are read.
+    // Made-up clues for the demo cards (and names, for the sample-clip fallback).
     const DEMO = [
       ["Matt and Jess", "Ramses"], ["Rachel", "Remember the goat at Halloween..."], ["The Thompsons", "Karaoke Tuesdays"],
       ["Dana", "You still have my casserole dish"], ["Coach Mike", "Denver, the snowstorm, the minivan"], ["Lauren and Ben", "The pumpkin bread incident"],
@@ -156,13 +156,18 @@
       ["Uncle Rob", "Front row, every Sunday"], ["Jordan", "Who taught you to parallel park?"], ["Erin", "Pancakes at midnight"],
     ];
 
-    function load() {
+    async function load() {
       $("page").hidden = false;
-      pieces = DEMO.map(([name, clue], i) => ({ id: "d" + i, src: "sample" + (i % 3), name, clue }));
+      let real = [];
+      try { const r = await fetch("/api/demo/list", { cache: "no-store" }); if (r.ok) real = (await r.json()).videos || []; } catch (e) {}
+      // Real friends' videos with made-up clues; names stay private. Sample clips only if none have come in.
+      pieces = real.length
+        ? real.map((v, i) => ({ id: "r" + v.id, src: v.id, chunks: v.chunks, ext: v.ext, name: "A friend", clue: DEMO[i % DEMO.length][1] }))
+        : DEMO.map(([name, clue], i) => ({ id: "d" + i, src: "sample" + (i % 3), name, clue }));
       render();
-      $("lid-count").textContent = `${pieces.length} little gifts inside`;
+      $("lid-count").textContent = `${pieces.length} little gift${pieces.length === 1 ? "" : "s"} inside`;
       if (sessionStorage.getItem("gift-demo-lid")) { $("lid").remove(); $("wrap").classList.remove("closed"); cascade(); }
-      setTimeout(() => ["sample0", "sample1"].forEach((id) => getBlob(id).catch(() => {})), 1200);
+      setTimeout(() => pieces.slice(0, 2).forEach((p) => getBlob(p.src).catch(() => {})), 1200);
     }
 
     // ----- Cards -----
@@ -215,8 +220,26 @@
 
     async function getBlob(srcId) {
       if (cache[srcId]) return cache[srcId];
-      return (cache[srcId] = fetch(`/demo/${srcId}.mp4`).then((r) => { if (!r.ok) throw new Error("clip"); return r.blob(); })
-        .catch((e) => { delete cache[srcId]; throw e; }));
+      const v = pieces.find((p) => p.src === srcId);
+      if (!v || !v.chunks) {
+        return (cache[srcId] = fetch(`/demo/${srcId}.mp4`).then((r) => { if (!r.ok) throw new Error("clip"); return r.blob(); })
+          .catch((e) => { delete cache[srcId]; throw e; }));
+      }
+      return (cache[srcId] = (async () => {
+        const bufs = [];
+        for (let n = 0; n < v.chunks; n++) {
+          let r;
+          for (let t = 0; t < 4; t++) {
+            r = await fetch(`/api/demo/chunk?id=${srcId}&n=${n}`);
+            if (r.ok) break;
+            await sleep(800 * (t + 1));
+          }
+          if (!r.ok) throw new Error("part " + n);
+          bufs.push(await r.arrayBuffer());
+        }
+        const type = v.ext === "webm" ? "video/webm" : v.ext === "mov" ? "video/quicktime" : "video/mp4";
+        return new Blob(bufs, { type });
+      })().catch((e) => { delete cache[srcId]; throw e; }));
     }
 
     // ----- Sound: a soft pop and a two-note chime, different notes each time -----

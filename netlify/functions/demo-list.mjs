@@ -1,6 +1,6 @@
 // Public, read-only: real finished videos for the /demo page. No names, clues or notes.
 import { store, json } from "../lib/shared.mjs";
-export const CUTOFF = "2026-12-11T00:00:00Z";
+const CUTOFF = "2026-12-11T00:00:00Z";
 
 export default async () => {
   const s = store();
