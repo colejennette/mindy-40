@@ -444,7 +444,7 @@
     $("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-key").click(); });
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!busy) render(); }, 150); });
 
-    key ? load() : showGate("");
+    load();
   })();
   </script>
 </body>

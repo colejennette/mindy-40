@@ -246,7 +246,11 @@
     async function del(id, btn) {
       if (!confirm("Delete this video for good?")) return false;
       if (btn) btn.disabled = true;
-      const r = await api(`/api/admin/delete?id=${id}`, { method: "POST" });
+      let r = await api(`/api/admin/delete?id=${id}`, { method: "POST" });
+      if (r.status === 401) {
+        const k = prompt("Enter the passcode to delete this video:");
+        if (k) { key = k.trim(); r = await api(`/api/admin/delete?id=${id}`, { method: "POST" }); }
+      }
       if (!r.ok) { if (btn) btn.disabled = false; alert("Couldn't delete. Try again."); return false; }
       const el = $("v-" + id); if (el) el.remove();
       videos = videos.filter((x) => x.id !== id);
@@ -294,7 +298,7 @@
     $("btn-key").addEventListener("click", () => { key = $("key").value.trim(); load(); });
     $("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-key").click(); });
 
-    key ? load() : showGate("");
+    load();
   })();
   </script>
 </body>
