@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>A birthday video for Mindy</title>
+  <meta property="og:title" content="Mindy's turning 40">
+  <meta property="og:description" content="Record her a short birthday video. It takes 2 minutes from your phone.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://mindybday.colejennette.com/og.png?v=2">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><span class="brand">Mindy turns 40</span><span class="date">December 19</span></header>
+  <main id="app">
+
+    <!-- Step 1: details -->
+    <section id="step-details" class="card" hidden>
+      <h1>Record a birthday message</h1>
+      <p class="lead">Mindy has friends and family all over the country. Leave her a short video so she can hear from you on her 40th.</p>
+
+      <div id="inapp-warning" class="notice" hidden>
+        For the camera to work best, open this page in Safari or Chrome. Tap the <strong>⋯</strong> menu and choose <strong>Open in browser</strong>.
+      </div>
+
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" maxlength="120" placeholder="e.g. Sarah and Tom Miller">
+
+      <label for="clue">Leave Mindy a clue <span class="hint">One word or short line that only she'd know is you. An inside joke, a shared memory, something you always say.</span></label>
+      <textarea id="clue" class="clue-input" rows="2" maxlength="60" autocomplete="off" placeholder="e.g. Ramses&#10;or Remember the goat at Halloween..."></textarea>
+      <div class="counter"><span id="clue-count">0</span>/60</div>
+      <details class="help clue-help">
+        <summary>What do you mean by a clue?</summary>
+        <div class="help-body">
+          <p>On her birthday, Mindy gets a stack of sealed cards, one for each video. Your clue goes on the front of yours. She reads it, guesses who it's from, then taps to open it and see you.</p>
+          <div class="mini-cards" aria-hidden="true">
+            <div class="mini" style="--bg:#b4432f;--ink:#fbf1e4"><span>No. 1</span><b>Ramses</b><i></i></div>
+            <div class="mini" style="--bg:#2f5246;--ink:#f3ead8"><span>No. 2</span><b>Remember the goat at Halloween...</b><i></i></div>
+            <div class="mini" style="--bg:#d9a441;--ink:#2b1911"><span>No. 3</span><b>You still have my casserole dish</b><i></i></div>
+          </div>
+          <p class="help-sub">The best clues make her grin before she even opens it.</p>
+        </div>
+      </details>
+
+      <label for="notes">Talking points <span class="hint">Optional. Shown next to the camera while you record.</span></label>
+      <textarea id="notes" rows="6" maxlength="4000" placeholder="A favorite memory&#10;What you love about her&#10;Your birthday wish for her"></textarea>
+
+      <details class="help">
+        <summary>Not sure what to say? Tap here</summary>
+        <div class="help-body">
+          <p class="help-title">Not sure what to say?</p>
+          <p>Mindy spends a lot of time cheering everyone else on, and she doesn't often stop to hear it herself. So if you catch yourself thinking &ldquo;she already knows this,&rdquo; say it anyway. It'll mean more than you think.</p>
+          <p class="help-sub">A few places to start:</p>
+          <ul>
+            <li>A moment with her you still think about</li>
+            <li>Something she does that makes your life better</li>
+            <li>What you hope her 40s hold</li>
+          </ul>
+        </div>
+      </details>
+
+      <ul class="tips">
+        <li><strong>1 to 2 minutes</strong> is plenty.</li>
+        <li><strong>Face a window</strong> or a lamp in a quiet room.</li>
+        <li><strong>Watch it back</strong> and re-record before you send.</li>
+      </ul>
+
+      <p id="details-error" class="error" hidden></p>
+      <button id="btn-camera" class="primary">Continue to camera</button>
+      <button id="btn-upload-instead" class="link">Upload a video instead</button>
+      <input id="file-input" type="file" accept="video/*" hidden>
+    </section>
+
+    <!-- Step 2: recorder -->
+    <section id="step-record" class="recorder" hidden>
+      <div class="stage">
+        <video id="preview" autoplay muted playsinline></video>
+        <div id="prompter" class="prompter">
+          <div class="prompter-tools">
+            <span class="prompter-label">Talking points</span>
+            <button id="btn-smaller" class="chip" aria-label="Smaller text">A−</button>
+            <button id="btn-bigger" class="chip" aria-label="Bigger text">A+</button>
+            <button id="btn-hide-notes" class="chip">Hide notes</button>
+          </div>
+          <div id="prompter-text" class="prompter-text"></div>
+        </div>
+        <div id="countdown" class="countdown" hidden>3</div>
+        <div id="rec-badge" class="rec-badge" hidden><span class="dot"></span><span id="timer">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button id="btn-back" class="ghost">Back</button>
+        <button id="btn-record" class="record" aria-label="Start recording"><span></span></button>
+        <button id="btn-flip" class="ghost">Flip</button>
+      </div>
+      <p class="controls-hint" id="record-hint">Press record. A 3-second countdown starts first.</p>
+    </section>
+
+    <!-- Step 3: review -->
+    <section id="step-review" class="card" hidden>
+      <h2>Review your video</h2>
+      <p class="muted">Happy with it? Send it, or record again.</p>
+      <video id="playback" controls playsinline></video>
+      <div class="row">
+        <button id="btn-redo" class="secondary">Record again</button>
+        <button id="btn-send" class="primary">Send video</button>
+      </div>
+    </section>
+
+    <!-- Step 4: uploading -->
+    <section id="step-upload" class="card" hidden>
+      <h2>Uploading</h2>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="progress-text" class="muted">Starting…</p>
+      <p class="muted small">Keep this page open until it finishes.</p>
+      <p id="upload-error" class="error" hidden></p>
+      <button id="btn-retry" class="primary" hidden>Try again</button>
+    </section>
+
+    <!-- Step 5: done -->
+    <section id="step-done" class="card done-card">
+      <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Video Submitted</h2>
+      <p class="lead">Thanks so much for making Mindy's birthday special by adding your voice.</p>
+      <p class="note-small">Please keep it a surprise until December 19.</p>
+      <button id="btn-another" class="secondary">Record another</button>
+    </section>
+
+  </main>
+  
+</body>
+</html>
