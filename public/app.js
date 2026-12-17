@@ -322,6 +322,7 @@
       localStorage.removeItem("m40-notes");
       localStorage.removeItem("m40-clue");
       show("done");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       err($("upload-error"), "The connection dropped. Tap Try again and it will pick up where it left off.");
       $("btn-retry").hidden = false;

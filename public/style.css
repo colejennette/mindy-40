@@ -146,3 +146,12 @@ textarea.clue-input { min-height: 0; resize: none; }
 .mini:first-child b { font-size: .95rem; }
 .mini i { position: absolute; bottom: 9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6dc9c, #d6ac5a 60%, #b98e3f); }
 .clue-help .help-sub { margin-bottom: 0 !important; font-weight: 500; }
+
+/* Submitted confirmation */
+.done-card { text-align: center; }
+.done-card .check { width: 64px; height: 64px; margin: 4px auto 20px; background: #2f7d4f; color: #fff; border-color: #2f7d4f; animation: pop .35s ease-out; }
+.done-card h2 { font-size: 1.75rem; }
+.done-card .lead { margin-bottom: 12px; }
+.done-card .note-small { font-size: .9375rem; color: var(--muted); margin: 0 0 28px; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .done-card .check { animation: none; } }
